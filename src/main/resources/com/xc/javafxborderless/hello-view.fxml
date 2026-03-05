@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.xc.javafxborderless.HelloController">
+
+    <!-- 左侧固定宽度80的区域 -->
+    <left>
+        <StackPane prefWidth="62" maxWidth="62" minWidth="62" fx:id="menuBox"
+                   style="-fx-background-color: #EDEDED;-fx-border-width: 0 1 0 0; -fx-border-color: #E0E1E1;">
+
+            <VBox spacing="5">
+
+                <Button text="菜单1" prefWidth="60" prefHeight="30" fx:id="menuBtn1" onAction="#onMenuBtn1Click"/>
+            </VBox>
+
+        </StackPane>
+    </left>
+
+    <!-- 右侧自动填满的区域 -->
+    <center>
+        <VBox style="-fx-background-color: #EDEDED;">
+            <!-- 顶部标题栏 - 高度固定40px，深绿色背景 -->
+            <StackPane prefHeight="40" minHeight="40" maxHeight="40"
+                       fx:id="titleBar"
+                       style="-fx-background-color: #EDEDED; -fx-border-width: 0 0 1 0; -fx-border-color: #E0E1E1;">
+                <Label text="标题栏" textFill="black"/>
+
+                <!-- 三个按钮容器 - 靠右显示 -->
+                <HBox spacing="5" alignment="CENTER_RIGHT"
+                      StackPane.alignment="CENTER_RIGHT"
+                      style="-fx-padding: 0 15 0 0;">
+
+                    <Button text="置顶" prefWidth="60" prefHeight="30" fx:id="pinBtn" onAction="#onPinBtnClick"/>
+                    <!-- 按钮1：最小化 -->
+                    <Button text="—" prefWidth="30" prefHeight="30" fx:id="minBtn" onAction="#onMinBtnClick"/>
+
+                    <!-- 按钮2：最大化/还原 -->
+                    <Button text="□" prefWidth="30" prefHeight="30" fx:id="maxBtn" onAction="#onMaxBtnClick"/>
+
+                    <!-- 按钮3：关闭 -->
+                    <Button text="✕" prefWidth="30" prefHeight="30" fx:id="closeBtn" onAction="#onCloseBtnClick"
+                            textFill="#FF4444"/>
+
+                </HBox>
+            </StackPane>
+
+            <!-- 底部内容区域 - 自动填满剩余高度，浅绿色背景稍微变深一点以示区分 -->
+
+            <StackPane VBox.vgrow="ALWAYS" style="-fx-background-color: #EDEDED; -fx-padding: 10;">
+                <TextField text="默认文本" promptText="这是输入框"/>
+            </StackPane>
+        </VBox>
+
+    </center>
+
+</BorderPane>
